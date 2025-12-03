@@ -1,0 +1,242 @@
+<mvc:View controllerName="demoaudit.zylaudit.controller.Storage"
+    xmlns:mvc="sap.ui.core.mvc"    xmlns:layout="sap.ui.layout" 
+    xmlns:core="sap.ui.core"  
+    xmlns="sap.m"  xmlns:form="sap.ui.layout.form">
+<Page id="page" title="{i18n>pageTitle}" enableScrolling="true" class="customUiMargin">
+    <VBox id="_IDGenVBox1" height="150%" width="100%">
+        <VBox id="_IDGenVBox3" class="sapUiNoContentPadding sapUiTinyMargin">
+            <layout:Grid id="_IDGenGrid1"
+                defaultSpan="L2 M2 S12"
+                hSpacing="1"
+                vSpacing="0"
+                width="100%"
+                class="sapUiNoContentPadding">
+
+                <VBox id="_IDGenVBox4" class="sapUiTinyMarginEnd sapUiMediumMarginEnd">
+                    <Label id="_IDGenLabel" text="{i18n>yardNumberLabel}"/>
+                    <Input id="YardNumber" width="100%" value="" liveChange=".onFilterBin" editable="false"/>
+                </VBox>
+
+                <VBox id="_IDGenVBox2" width="2rem"></VBox>
+
+                <VBox id="_IDGenVBox5" class="sapUiTinyMarginEnd">
+                    <Label id="_IDGenLabel1" text="{i18n>storageTypeLabel}" />
+                    <Input id="StorageType" width="100%" liveChange=".onFilterBin" showValueHelp="true"
+                        valueHelpRequest=".onStorTypeValueHelp" editable="true"
+                        value="{myModel>/StorageTypeSHSet}"
+                        placeholder="{i18n>storageTypePlaceholder}" />
+                </VBox>
+
+                <VBox id="_IDGenVBox6" class="sapUiTinyMarginEnd">
+                    <Label id="_IDGenLabel2" text="{i18n>storageSectionLabel}"/>
+                    <Input id="StorageSection" width="100%" liveChange=".onFilterBin" showValueHelp="true"
+                        valueHelpRequest=".onStorSectValueHelp" editable="true"
+                        value="{myModel>/StorageTypeSHSet}"
+                        placeholder="{i18n>storageSectionPlaceholder}" />
+                </VBox>
+
+                <VBox id="_IDGenVBox7" class="sapUiTinyMarginEnd">
+                    <Label id="_IDGenLabel3" text="{i18n>storageBinLabel}"/>
+                    <Input id="StorageBin" width="100%" liveChange=".onFilterBin"
+                        placeholder="{i18n>storageBinPlaceholder}" submit=".onBinEnter" />
+                </VBox>
+
+                <VBox id="_IDGenVBox8" alignItems="End" justifyContent="End">
+                    <Label id="_IDGenLabel3K" text=""/>
+                    <Button id="_IDGenButton" text="{i18n>searchButton}" type="Emphasized"
+                        press=".onSearchBins" visible="true"/>
+                </VBox>
+            </layout:Grid>
+        </VBox>
+
+        <SplitApp id="splitApp">
+            <masterPages>
+                <Page id="masterPage" title="{i18n>storageBinsTitle}" enableScrolling="true"  class="wideMaster" >
+                    <List
+    id="binList"
+    items="{bins>/DisplayedBins}"
+    mode="SingleSelectMaster"
+    selectionChange=".onSelectBin"
+    growing="true"
+    growingScrollToLoad="true"
+    growingThreshold="500"
+    width="100%">
+
+    <CustomListItem id="_IDGenCustomListItem1">
+        <HBox id="_IDGenHBox"
+            width="100%"
+            alignItems="Start"
+            class="sapUiTinyMarginBeginEnd sapUiTinyMarginTopBottom">
+
+            <!-- Left side: Bin + Equipment + Carrier -->
+            <VBox id="_IDGenVBox9"
+                renderType="Bare"
+                class="sapUiSmallMarginEnd"
+                width="85%">
+                <Label id="_IDGenText1" text="{bins>StorageBin}"
+                      design="Bold"
+                      class="sapUiSmallMarginBottom sapMTextLarge"  />
+                <Text id="_IDGenText2" text="{bins>Equipment}"
+                      wrapping="true" class="textExtraSmall" />
+                <Text id="_IDGenText3" text="{bins>CarrierName}" class="textExtraSmall"
+                      wrapping="true" />
+            </VBox>
+
+            <!-- Right side: Status + Date -->
+            <VBox id="_IDGenVBox10"
+                renderType="Bare"
+                alignItems="End"
+                width="25%" class="sapUiTinyMarginEnd">
+                <ObjectStatus id="_IDGenObjectStatus"
+                    text="{bins>EquipmentStatus}"
+                    state="{path: 'bins>EquipmentStatusCode', formatter: '.formatStatusState'}"  class="sapUiTinyMarginEnd"/>
+                <Text id="_IDGenText4" text="{bins>Date}"
+                      class="textExtraSmall"
+                      textAlign="End" />
+                <Text id="_IDGenText5" text="{path: 'bins>LastAuditDate', formatter: '.formatDateTime'}" class="textExtraSmall" wrapping="true"/>      
+            </VBox>
+
+        </HBox>
+    </CustomListItem>
+</List>
+                            <footer>
+            <Toolbar id="_IDGenToolbar1" design="Transparent">
+                <ToolbarSpacer id="_IDGenToolbarSpacer" />
+                <Text id="_IDGenText" text="" />
+                <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+            </Toolbar>
+        </footer>
+                </Page>
+            </masterPages>
+
+            <detailPages>
+                <Page id="detailPage" title="{i18n>equipmentDetailsTitle}" enableScrolling="false">
+                    <content>
+                        <VBox id="_IDGenVBox" height="100%" justifyContent="SpaceBetween"
+                            class="whiteBackgroundBox"
+                            width="100%">
+
+                            <layout:Grid id="_IDGenGrid"
+                                hSpacing="1"
+                                vSpacing="1"
+                                width="100%"
+                                defaultSpan="L6 M6 S12">
+
+                                <form:SimpleForm id="form1" editable="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanL="4"
+                                    labelSpanM="4"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    width="100%">
+                                    
+                                    <Label id="_IDGenLabel5" text="{i18n>parkingSpotLabel}"/>
+                                    <Input id="parkingSpot" width="100%" editable="false"/>
+
+                                    <Label id="_IDGenLabel6" text="{i18n>storageTypeLabel}"/>
+                                    <Input id="EquipStorType" width="100%" editable="false"/>
+
+                                    <Label id="_IDGenLabel7" text="{i18n>storageSectionLabel}"/>
+                                    <Input id="EquipStorSection" width="100%" editable="false"/>
+
+                                    <Label id="_IDGenLabel8" text=""/>
+                                    <Text id="_IDGenInput" text="" width="0"/>
+
+                                    <Label id="_IDGenLabel9" text="{i18n>equipmentLabel}"/>
+                                    <Input
+                                        id="EquipmentInput"
+                                        width="100%"
+                                        showValueHelp="false"
+                                        editable="false"
+                                        valueHelpRequest=".onEquipmentValueHelp"
+                                        placeholder="{i18n>equipmentPlaceholder}"
+                                        showSuggestion="true"
+                                        suggest=".onEquipmentSuggest"
+                                        suggestionItems="{
+                                            path: '/EquipmentSHSet'
+                                        }"
+                                        suggestionItemSelected=".onEquipmentSuggestionSelected">  
+                                        <suggestionItems>
+                                            <core:Item id="_IDGenItem" key="{EquipmentNumber}" text="{EquipmentNumber} - {EquipmentTypeDescription}" />
+                                        </suggestionItems>
+                                        </Input>
+
+                                    <Button id="editButton" width="30%" icon="sap-icon://edit"
+                                        press=".onEditPress" tooltip="{i18n>editTooltip}" visible="{= ${mainModel>/editEqButton}}"/>
+                                    <Button id="saveButton" width="30%" icon="sap-icon://save"
+                                        press=".onSavePress" tooltip="{i18n>editTooltip}" visible="{= !${mainModel>/editEqButton}}"/>
+
+                                    <Label id="_IDGenLabel10" text="{i18n>equipmentTypeLabel}"/>
+                                    <Input id="EquipmentTypeInput" width="100%" editable="false"/>
+
+                                    <Label id="_IDGenLabel11" text="{i18n>carrierLabel}"/>
+                                    <Input id="CarrierInput" width="100%" editable="false"/>
+
+                                    <Label id="_IDGenLabel12" text="{i18n>equipmentStatusLabel}"/>
+                                    <Input id="EquipmentStatusInput" width="100%" editable="false"/>
+
+                                    <Label id="_IDGenLabel13" text="{i18n>dangerousGoodsLabel}"/>
+                                    <Switch id="idDgSwitch"
+                                        state="false"
+                                        enabled="false"
+                                        customTextOn="{i18n>yesText}"
+                                        customTextOff="{i18n>noText}"/>
+                                </form:SimpleForm>
+
+                                <form:SimpleForm id="form2" editable="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanL="4"
+                                    labelSpanM="4"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    width="100%">
+
+                                    <Label id="_IDGenLabel14" text="{i18n>storageBinTypeLabel}"/>
+                                    <Input id="storBinType" width="100%" editable="false"/>
+
+                                    <Label id="_IDGenLabel15" text="{i18n>binBlockLabel}"/>
+                                    <SegmentedButton id="_IDGenSegmentedButton1" selectionChange=".onSegButtonChange">
+                                        <items>
+                                            <SegmentedButtonItem id="_IDGenSegmentedButtonItem" key="Yes" text="{i18n>yesText}"/>
+                                            <SegmentedButtonItem id="_IDGenSegmentedButtonItem1" key="No" text="{i18n>noText}"/>
+                                        </items>
+                                    </SegmentedButton>
+
+                                    <Label id="_IDGenLabel16" text="{i18n>emptyParkingLabel}"/>
+                                    <Switch id="idBinBlockSwitch"
+                                        state="false"
+                                        enabled="false"
+                                        customTextOn="{i18n>yesText}"
+                                        customTextOff="{i18n>noText}"/>
+                                </form:SimpleForm>
+
+                                <form:SimpleForm id="form3" editable="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanL="4"
+                                    labelSpanM="4"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    width="100%">
+                                    <HBox id="_IDGenHBox4" justifyContent="End" alignItems="Center"
+                                        class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+                                        <Button id="auditConfirm" text="{i18n>auditConfirmButton}"
+                                            type="Accept" width="10rem" press="onAuditConfirm"/>
+                                        <Button id="auditChange" text="{i18n>auditChangeButton}"
+                                            type="Emphasized" width="10rem"
+                                            class="sapUiTinyMarginBegin" press="onAuditChange"/>
+                                    </HBox>
+                                </form:SimpleForm>
+                            </layout:Grid>
+                        </VBox>
+                    </content>
+                </Page>
+            </detailPages>
+            
+        </SplitApp>
+    </VBox>
+
+
+</Page>
+
+
+</mvc:View>

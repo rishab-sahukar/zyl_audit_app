@@ -1,0 +1,44 @@
+/* Enter your custom styles here */
+
+.whiteBackgroundBox {
+    background-color: white;
+    padding: 1rem;          /* optional: adds spacing inside the box */
+    border-radius: 5px;     /* optional: rounded corners */
+    box-shadow: 0 0 5px rgba(0,0,0,0.1); /* optional: subtle shadow */
+}
+
+.yellowButton {
+    background-color: #FFD700 !important; /* gold/yellow background */
+    color: black !important;              /* text color */
+    border: 1px solid #FFD700 !important; /* optional: match border to background */
+}
+
+.greenMargin {
+    border: 2px solid #2ecc71 !important;
+    border-radius: 8px !important;
+}
+
+.redMargin {
+    border: 2px solid #e74c3c !important;
+    border-radius: 8px !important;
+}
+/* Remove default blue border/background for selected items */
+.sapMSegBBtn.sapMSegBBtnSel.greenMargin,
+.sapMSegBBtn.sapMSegBBtnSel.redMargin {
+    background-color: transparent !important;
+    border-color: inherit !important;
+    box-shadow: none !important;
+}
+
+    .customUiMargin {
+        margin: 2rem !important;
+        margin-bottom: 2rem !important;
+        width: 93% !important;
+        height: 86% !important;
+    }
+
+    .textExtraSmall {
+  font-size: 0.75rem;  /* roughly 13px */
+  color: var(--sapTextColor); /* keeps theme color */
+}
+

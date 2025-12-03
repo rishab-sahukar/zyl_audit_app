@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+specVersion: "3.1"
+metadata:
+  name: demoaudit.zylaudit
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: DWM100
+          url: http://dwm.virtual:8000
+          client: '100'
+        app:
+          name: ZYL_AUDITAPP
+          description: Audit Application
+          package: ZYL_AUDIT_APP_UI
+          transport: DWMK900063
+        exclude:
+          - /test/
